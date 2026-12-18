@@ -1,0 +1,6 @@
+dependencies:
+- name: envoy
+  repository: https://scalar-labs.github.io/helm-charts
+  version: 2.6.0
+digest: sha256:d9e21a2992c3a9ee54661fa19ac27f33450fda1ed09479c401237d37761793ed
+generated: "2024-11-07T16:30:15.934805712+09:00"

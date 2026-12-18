@@ -1,0 +1,4 @@
+/helm-charts/
+/scalardb-cluster/
+/premium/chart/scalardb-cluster/charts/
+/premium/tests/chart/
