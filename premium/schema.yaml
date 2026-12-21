@@ -114,6 +114,9 @@ properties:
       testing purposes only; it assumes a PostgreSQL container deployed on
       the same GKE cluster as the backend database. Replace it with the
       settings for your own backend database in a production environment.
+      Also note that the encryption feature cannot be configured through
+      this form; if you want to use the encryption feature, you must install
+      ScalarDB Cluster from the command line by using Helm.
     default: |-
       scalar.db.cluster.membership.type=KUBERNETES
       scalar.db.cluster.membership.kubernetes.endpoint.namespace_name=${env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAMESPACE_NAME}
@@ -246,37 +249,6 @@ properties:
     title: Private key size
     default: 256
 
-  scalardbCluster.encryption.enabled:
-    type: boolean
-    title: Enable encryption at rest
-    description: >-
-      Enable encryption at rest. You must set this to true if you're using
-      the encryption feature in ScalarDB Cluster.
-    default: false
-  scalardbCluster.encryption.type:
-    type: string
-    title: Encryption type
-    description: >-
-      Type of encryption. You must set this value to the same value as
-      "scalar.db.cluster.encryption.type" for ScalarDB Cluster.
-    default: ""
-  scalardbCluster.encryption.vault.tls.enabled:
-    type: boolean
-    title: Enable TLS between ScalarDB Cluster and Vault
-    description: >-
-      Enable TLS between ScalarDB Cluster and Vault. Note that you must
-      enable the TLS feature on the Vault side.
-    default: false
-  scalardbCluster.encryption.vault.tls.caRootCertSecret:
-    type: string
-    title: Vault CA root certificate Secret
-    description: >-
-      Name of the Secret containing the custom CA root certificate for TLS
-      communication between ScalarDB Cluster and Vault. The certificate file
-      will be mounted under the /encryption/vault/tls/certs/ directory in the
-      ScalarDB Cluster pod.
-    default: ""
-
   scalardbCluster.serviceAccount.serviceAccountName:
     type: string
     x-google-marketplace:
@@ -284,21 +256,14 @@ properties:
       serviceAccount:
         description: >
           Used by ScalarDB Cluster to discover other cluster members via
-          Kubernetes Endpoints, and to read/create/delete the DEK (Data 
-          Encryption Key) Secret for the encryption feature.
+          Kubernetes Endpoints.
         roles:
           - type: Role
             rulesType: CUSTOM
             rules:
-              - apiGroups: ['app.k8s.io']
-                resources: ['applications']
-                verbs: ['get', 'list', 'watch', 'update', 'patch']
               - apiGroups: [""]
                 resources: ["endpoints"]
                 verbs: ["get", "watch", "list"]
-              - apiGroups: [""]
-                resources: ["secrets"]
-                verbs: ["get", "create", "delete"]
 
 required:
 - name
