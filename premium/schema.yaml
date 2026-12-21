@@ -133,27 +133,6 @@ properties:
       secret key is passed to Pod as environment variables using envFrom.
     default: ""
 
-  scalardbCluster.strategy.type:
-    type: string
-    title: Deployment strategy type
-    description: >-
-      New pods are added gradually, and old pods are terminated gradually,
-      e.g: Recreate or RollingUpdate.
-    default: "RollingUpdate"
-  scalardbCluster.strategy.rollingUpdate.maxSurge:
-    type: string
-    title: Rolling update max surge
-    description: >-
-      The number of pods that can be created above the desired amount of pods
-      during an update.
-    default: "25%"
-  scalardbCluster.strategy.rollingUpdate.maxUnavailable:
-    type: string
-    title: Rolling update max unavailable
-    description: >-
-      The number of pods that can be unavailable during the update process.
-    default: "25%"
-
   scalardbCluster.service.type:
     type: string
     title: Service type
