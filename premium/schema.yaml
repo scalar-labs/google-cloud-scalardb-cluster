@@ -173,7 +173,12 @@ properties:
     title: Enable TLS
     description: >-
       Enable TLS. You need to enable TLS when you use wire encryption feature
-      of ScalarDB Cluster.
+      of ScalarDB Cluster. You must create the Secrets that contain the CA
+      root certificate, the certificate chain, and the private key in
+      advance, and specify their names below. Note that cert-manager cannot
+      be configured through this form; if you want to use cert-manager to
+      manage the private key and certificate files, you must install ScalarDB
+      Cluster from the command line by using Helm.
     default: false
   scalardbCluster.tls.overrideAuthority:
     type: string
@@ -206,49 +211,6 @@ properties:
       Name of the Secret containing the private key file used for TLS
       communication.
     default: ""
-  scalardbCluster.tls.certManager.enabled:
-    type: boolean
-    title: Enable cert-manager
-    description: Use cert-manager to manage private key and certificate files.
-    default: false
-  scalardbCluster.tls.certManager.selfSigned.enabled:
-    type: boolean
-    title: Use self-signed CA
-    default: false
-  scalardbCluster.tls.certManager.selfSigned.caRootCert.duration:
-    type: string
-    title: Self-signed CA certificate duration
-    description: Duration of a self-signed CA certificate.
-    default: "8760h0m0s"
-  scalardbCluster.tls.certManager.selfSigned.caRootCert.renewBefore:
-    type: string
-    title: Self-signed CA certificate renew before
-    description: >-
-      How long before expiry a self-signed CA certificate should be renewed.
-    default: "360h0m0s"
-  scalardbCluster.tls.certManager.duration:
-    type: string
-    title: Certificate duration
-    description: Duration of a certificate.
-    default: "8760h0m0s"
-  scalardbCluster.tls.certManager.renewBefore:
-    type: string
-    title: Certificate renew before
-    description: How long before expiry a certificate should be renewed.
-    default: "360h0m0s"
-  scalardbCluster.tls.certManager.privateKey.algorithm:
-    type: string
-    title: Private key algorithm
-    default: "ECDSA"
-  scalardbCluster.tls.certManager.privateKey.encoding:
-    type: string
-    title: Private key encoding
-    default: "PKCS1"
-  scalardbCluster.tls.certManager.privateKey.size:
-    type: integer
-    title: Private key size
-    default: 256
-
   scalardbCluster.serviceAccount.serviceAccountName:
     type: string
     x-google-marketplace:
