@@ -161,18 +161,32 @@ Note: We release container image manually for now. In the future, we will releas
     mpdev verify --deployer=us-central1-docker.pkg.dev/scalarlabs-public/scalardb-cluster-enterprise-premium/deployer:3.20.2
     ```
 
+#### How to deploy in the actual GKE environment
+
 1. Create a namespace.
 
     ```console
     kubectl create ns premium
     ```
 
-1. Deploy to an actual GKE cluster.
+1. Deploy PostgreSQL as the backend database for testing.
+
+    ```console
+    kubectl apply -n premium -f ./tests/test-manifests/chart/templates/postgresql.yaml
+    ```
+
+1. Deploy to an actual GKE cluster. The ScalarDB Cluster node properties in this command are for testing purposes only; they connect to the PostgreSQL that you deployed in the previous step.
 
     ```console
     mpdev install \
       --deployer=us-central1-docker.pkg.dev/scalarlabs-public/scalardb-cluster-enterprise-premium/deployer:3.20.2 \
-      --parameters='{"scalardbCluster.image.pullPolicy": "Always", "name": "premium", "namespace": "premium", "googleReportingSecret": "gs://cloud-marketplace-tools/reporting_secrets/fake_reporting_secret.yaml"}'
+      --parameters='{
+        "name": "premium",
+        "namespace": "premium",
+        "googleReportingSecret": "gs://cloud-marketplace-tools/reporting_secrets/fake_reporting_secret.yaml",
+        "scalardbCluster.image.pullPolicy": "Always",
+        "scalardbCluster.scalardbClusterNodeProperties": "scalar.db.cluster.membership.type=KUBERNETES\nscalar.db.cluster.membership.kubernetes.endpoint.namespace_name=${env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAMESPACE_NAME}\nscalar.db.cluster.membership.kubernetes.endpoint.name=${env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAME}\nscalar.db.storage=jdbc\nscalar.db.contact_points=jdbc:postgresql://postgresql.premium.svc.cluster.local:5432/postgres\nscalar.db.username=postgres\nscalar.db.password=postgres\nscalar.db.sql.enabled=true\nscalar.db.cluster.auth.enabled=true"
+      }'
     ```
 
     Note: You can see the details on the fake reporting secret in the [Getting a Reporting Secret for Testing](https://github.com/GoogleCloudPlatform/marketplace-k8s-app-tools/blob/master/docs/billing-integration.md#getting-a-reporting-secret-for-testing) page.

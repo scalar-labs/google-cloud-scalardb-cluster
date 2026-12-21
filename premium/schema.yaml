@@ -109,24 +109,11 @@ properties:
       Raw content of scalardb-cluster-node.properties. Must include the
       backend database connection settings (scalar.db.storage,
       scalar.db.contact_points, etc). Do not put plaintext passwords here;
-      use ${env:VAR} placeholders and supply the actual secret via the
-      credentials Secret (see below). Note that the default value is for
-      testing purposes only; it assumes a PostgreSQL container deployed on
-      the same GKE cluster as the backend database. Replace it with the
-      settings for your own backend database in a production environment.
-      Also note that the encryption feature cannot be configured through
-      this form; if you want to use the encryption feature, you must install
-      ScalarDB Cluster from the command line by using Helm.
-    default: |-
-      scalar.db.cluster.membership.type=KUBERNETES
-      scalar.db.cluster.membership.kubernetes.endpoint.namespace_name=${env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAMESPACE_NAME}
-      scalar.db.cluster.membership.kubernetes.endpoint.name=${env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAME}
-      scalar.db.storage=jdbc
-      scalar.db.contact_points=jdbc:postgresql://postgresql.default.svc.cluster.local:5432/postgres
-      scalar.db.username=postgres
-      scalar.db.password=postgres
-      scalar.db.sql.enabled=true
-      scalar.db.cluster.auth.enabled=true
+      use ${env:VAR} placeholders and supply the actual values via the
+      Secret that you specify in "Credentials Secret name". Note that the
+      encryption feature cannot be configured through this form; if you want
+      to use the encryption feature, you must install ScalarDB Cluster from
+      the command line by using Helm.
 
   scalardbCluster.secretName:
     type: string
@@ -230,3 +217,4 @@ properties:
 required:
 - name
 - namespace
+- scalardbCluster.scalardbClusterNodeProperties
