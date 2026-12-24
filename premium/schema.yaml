@@ -1,0 +1,220 @@
+x-google-marketplace:
+  schemaVersion: v2
+  applicationApiVersion: v1beta1
+  publishedVersion: '3.20.2'
+  publishedVersionMetadata:
+    releaseNote: >-
+      Initial release of ScalarDB Cluster on Google Cloud Marketplace.
+    releaseTypes:
+    - Feature
+
+  images:
+    'scalardb-cluster-node-google-premium':
+      properties:
+        scalardbCluster.image.repository:
+          type: REPO_WITH_REGISTRY
+        scalardbCluster.image.tag:
+          type: TAG
+
+  clusterConstraints:
+    k8sVersion: ">=1.31.0"
+    resources:
+    - replicas: 3
+      requests:
+        cpu: 100m
+        memory: 512Mi
+
+properties:
+  name:
+    type: string
+    x-google-marketplace:
+      type: NAME
+  namespace:
+    type: string
+    x-google-marketplace:
+      type: NAMESPACE
+  googleReportingSecret:
+    type: string
+    x-google-marketplace:
+      type: REPORTING_SECRET
+
+  global.platform:
+    type: string
+    default: "google"
+
+  global.google.applicationUid:
+    type: string
+    x-google-marketplace:
+      type: APPLICATION_UID
+
+  scalardbCluster.replicaCount:
+    type: integer
+    title: Number of ScalarDB Cluster node replicas
+    default: 3
+
+  scalardbCluster.logLevel:
+    type: string
+    title: Log level
+    description: The log level of ScalarDB Cluster.
+    default: "INFO"
+
+  scalardbCluster.graphql.enabled:
+    type: boolean
+    title: Enable GraphQL
+    default: false
+  scalardbCluster.graphql.service.type:
+    type: string
+    title: GraphQL service type
+    description: Service type in Kubernetes for the GraphQL service.
+    default: "ClusterIP"
+  scalardbCluster.graphql.service.ports.graphql.port:
+    type: integer
+    title: GraphQL public port
+    default: 8080
+  scalardbCluster.graphql.service.ports.graphql.targetPort:
+    type: integer
+    title: GraphQL Kubernetes internal port
+    default: 8080
+  scalardbCluster.graphql.service.ports.graphql.protocol:
+    type: string
+    title: GraphQL protocol
+    default: "TCP"
+
+  scalardbCluster.resources.requests.cpu:
+    type: string
+    title: CPU request
+    default: "100m"
+  scalardbCluster.resources.requests.memory:
+    type: string
+    title: Memory request
+    default: "512Mi"
+  scalardbCluster.resources.limits.cpu:
+    type: string
+    title: CPU limit
+    default: "2000m"
+  scalardbCluster.resources.limits.memory:
+    type: string
+    title: Memory limit
+    default: "4Gi"
+
+  scalardbCluster.image.pullPolicy:
+    type: string
+    title: Image pull policy
+    default: "IfNotPresent"
+
+  scalardbCluster.scalardbClusterNodeProperties:
+    type: string
+    title: scalardb-cluster-node.properties content
+    description: >-
+      Raw content of scalardb-cluster-node.properties. Must include the
+      backend database connection settings (scalar.db.storage,
+      scalar.db.contact_points, etc). Do not put plaintext passwords here;
+      use ${env:VAR} placeholders and supply the actual values via the
+      Secret that you specify in "Credentials Secret name". Note that the
+      encryption feature cannot be configured through this form; if you want
+      to use the encryption feature, you must install ScalarDB Cluster from
+      the command line by using Helm.
+
+  scalardbCluster.secretName:
+    type: string
+    title: Credentials Secret name
+    description: >-
+      Secret name that includes sensitive data such as credentials. Each
+      secret key is passed to Pod as environment variables using envFrom.
+    default: ""
+
+  scalardbCluster.service.type:
+    type: string
+    title: Service type
+    description: Service type in Kubernetes.
+    default: "ClusterIP"
+
+  scalardbCluster.podSecurityContext.seccompProfile.type:
+    type: string
+    title: Pod seccomp profile type
+    default: "RuntimeDefault"
+
+  scalardbCluster.securityContext.runAsNonRoot:
+    type: boolean
+    title: Run as non-root
+    description: >-
+      Containers should be run as a non-root user with the minimum required
+      permissions (principle of least privilege).
+    default: true
+  scalardbCluster.securityContext.allowPrivilegeEscalation:
+    type: boolean
+    title: Allow privilege escalation
+    description: >-
+      AllowPrivilegeEscalation controls whether a process can gain more
+      privileges than its parent process.
+    default: false
+
+  scalardbCluster.serviceAccount.automountServiceAccountToken:
+    type: boolean
+    title: Automount service account token
+    description: Specify to mount a service account token or not.
+    default: true
+
+  scalardbCluster.tls.enabled:
+    type: boolean
+    title: Enable TLS
+    description: >-
+      Enable TLS. You need to enable TLS when you use wire encryption feature
+      of ScalarDB Cluster. You must create the Secrets that contain the CA
+      root certificate, the certificate chain, and the private key in
+      advance, and specify their names below. Note that cert-manager cannot
+      be configured through this form; if you want to use cert-manager to
+      manage the private key and certificate files, you must install ScalarDB
+      Cluster from the command line by using Helm.
+    default: false
+  scalardbCluster.tls.overrideAuthority:
+    type: string
+    title: TLS override authority
+    description: >-
+      The custom authority for TLS communication. This doesn't change what
+      host is actually connected. For example, you can specify the hostname
+      presented in the certificate chain file that you set by using
+      scalardbCluster.tls.certChainSecret. This chart uses this value for
+      startupProbe and livenessProbe.
+    default: ""
+  scalardbCluster.tls.caRootCertSecret:
+    type: string
+    title: TLS CA root certificate Secret
+    description: >-
+      Name of the Secret containing the custom CA root certificate for TLS
+      communication.
+    default: ""
+  scalardbCluster.tls.certChainSecret:
+    type: string
+    title: TLS certificate chain Secret
+    description: >-
+      Name of the Secret containing the certificate chain file used for TLS
+      communication.
+    default: ""
+  scalardbCluster.tls.privateKeySecret:
+    type: string
+    title: TLS private key Secret
+    description: >-
+      Name of the Secret containing the private key file used for TLS
+      communication.
+    default: ""
+  scalardbCluster.serviceAccount.serviceAccountName:
+    type: string
+    x-google-marketplace:
+      type: SERVICE_ACCOUNT
+      serviceAccount:
+        description: >
+          Used by ScalarDB Cluster to discover other cluster members via
+          Kubernetes Endpoints.
+        roles:
+          - type: Role
+            rulesType: CUSTOM
+            rules:
+              - apiGroups: [""]
+                resources: ["endpoints"]
+                verbs: ["get", "watch", "list"]
+
+required:
+- name
+- namespace
+- scalardbCluster.scalardbClusterNodeProperties
