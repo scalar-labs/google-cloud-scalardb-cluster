@@ -102,7 +102,7 @@ Note: We release container image manually for now. In the future, we will releas
 1. Copy the `scalardb-cluster` chart.
 
     ```console
-    cp -pr ./helm-charts/charts/scalardb-cluster/ ./premium/chart/
+    cp -pr ./helm-charts/charts/scalardb-cluster ./premium/chart/
     ```
 
 1. Build a dependency of the ScalarDB Cluster chart.
